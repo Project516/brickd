@@ -1,3 +1,9 @@
+brickd (1.2.3) trixie; urgency=medium
+
+  * Say on the screen why the power goes off when the battery is empty or hot.
+
+ -- Project516 <138796702+Project516@users.noreply.github.com>  Tue, 22 Dec 2026 22:40:00 +0000
+
 brickd (1.2.2) trixie; urgency=medium
 
   * Target Debian trixie: debhelper compat 13, Standards-Version 4.7.2.

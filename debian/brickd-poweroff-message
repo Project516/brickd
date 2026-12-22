@@ -1,0 +1,10 @@
+#!/bin/sh
+# systemd runs this at the very end of a shutdown. If brickd turned the power
+# off, say why on the screen, because it looks like a crash otherwise.
+
+[ "$1" = poweroff ] && [ -r /run/brickd-poweroff ] || exit 0
+
+# A program or brickman can have another console on the screen.
+chvt 1 2> /dev/null || true
+{ printf '\033c\n\n'; cat /run/brickd-poweroff; } > /dev/console
+sleep 5

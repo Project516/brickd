@@ -106,6 +106,7 @@ class BrickApp : Application {
         case BatteryState.CRITICAL_LOW_VOLT:
             try {
                 message ("Critical battery level. Powering off NOW!");
+                save_poweroff_reason ("BATTERY EMPTY\n\nThe power goes off now.\nCharge or replace the battery.\n");
                 var poweroff = new Subprocess (SubprocessFlags.NONE, "/sbin/poweroff");
                 poweroff.wait_async.begin ();
             }
@@ -126,6 +127,7 @@ class BrickApp : Application {
         case BatteryState.CRITICAL_HIGH_TEMP:
             try {
                 message ("Critical battery temperature. Powering off NOW!");
+                save_poweroff_reason ("BATTERY TOO HOT\n\nThe power goes off now.\nLet the battery cool down.\n");
                 var poweroff = new Subprocess (SubprocessFlags.NONE, "/sbin/poweroff");
                 poweroff.wait_async.begin ();
             }
@@ -133,6 +135,18 @@ class BrickApp : Application {
                 critical ("%s", err.message);
             }
             break;
+        }
+    }
+
+    /**
+     * Save the text that the system-shutdown script shows before the power goes off.
+     */
+    static void save_poweroff_reason (string reason) {
+        try {
+            FileUtils.set_contents ("/run/brickd-poweroff", reason);
+        }
+        catch (Error err) {
+            warning ("%s", err.message);
         }
     }
 

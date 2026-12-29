@@ -1,3 +1,10 @@
+brickd (1.2.3+ev3dev1) trixie; urgency=medium
+
+  * Show the reason before the power-off starts. The progress bar of ev3-config
+    kept the message from the screen and delayed the power-off by 90 seconds.
+
+ -- Project516 <138796702+Project516@users.noreply.github.com>  Tue, 29 Dec 2026 03:55:40 +0000
+
 brickd (1.2.3) trixie; urgency=medium
 
   * Say on the screen why the power goes off when the battery is empty or hot.

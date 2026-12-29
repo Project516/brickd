@@ -106,8 +106,7 @@ class BrickApp : Application {
         case BatteryState.CRITICAL_LOW_VOLT:
             try {
                 message ("Critical battery level. Powering off NOW!");
-                var poweroff = new Subprocess (SubprocessFlags.NONE, "/sbin/poweroff");
-                poweroff.wait_async.begin ();
+                power_off ("BATTERY EMPTY\n\nThe power goes off now.\nCharge or replace the battery.\n");
             }
             catch (Error err) {
                 critical ("%s", err.message);
@@ -126,14 +125,25 @@ class BrickApp : Application {
         case BatteryState.CRITICAL_HIGH_TEMP:
             try {
                 message ("Critical battery temperature. Powering off NOW!");
-                var poweroff = new Subprocess (SubprocessFlags.NONE, "/sbin/poweroff");
-                poweroff.wait_async.begin ();
+                power_off ("BATTERY TOO HOT\n\nThe power goes off now.\nLet the battery cool down.\n");
             }
             catch (Error err) {
                 critical ("%s", err.message);
             }
             break;
         }
+    }
+
+    /**
+     * Show the reason on the screen for a few seconds, then power off.
+     *
+     * Console 8 is one that systemd-logind does not start a login prompt on.
+     */
+    static void power_off (string reason) throws Error {
+        var poweroff = new Subprocess (SubprocessFlags.NONE, "/bin/sh", "-c",
+            "openvt -c 8 -s -- printf '\\033c\\n\\n%s' \"$1\"; sleep 5; exec /sbin/poweroff",
+            "sh", reason);
+        poweroff.wait_async.begin ();
     }
 
     /**

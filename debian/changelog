@@ -1,4 +1,4 @@
-brickd (1.2.3+ev3dev2) trixie; urgency=medium
+brickd (1.2.3+project516.1) trixie; urgency=medium
 
   * Merge brickd 1.2.3 of ev3dev, which ignores the batteries of other devices.
   * Say on the screen why the power goes off when the battery is empty or hot.
